@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FaPhoneAlt, FaEnvelope, FaInstagram, FaMapMarkerAlt, FaUniversity, FaShieldAlt } from "react-icons/fa";
+import { FaPhoneAlt, FaEnvelope, FaInstagram, FaMapMarkerAlt, FaShieldAlt } from "react-icons/fa";
 import { useLang } from "../context/LanguageContext";
 
 function Footer() {
@@ -25,7 +25,6 @@ function Footer() {
       ),
       contactTitle: "Contact Details",
       supportTitle: "Support Our Mission",
-      branch: "Branch:",
       donateBtn: "Donate Now & Get 80G Receipt",
       taxBenefit: "Tax Deduction under Sec 80G",
       copyright: `© ${new Date().getFullYear()} Sri Khakhi Baba Seva Sangh | All Rights Reserved`,
@@ -49,7 +48,6 @@ function Footer() {
       ),
       contactTitle: "संपर्क विवरण",
       supportTitle: "हमारे मिशन का समर्थन करें",
-      branch: "शाखा:",
       donateBtn: "दान करें एवं 80G रसीद पाएं",
       taxBenefit: "धारा 80G के तहत कर कटौती",
       copyright: `© ${new Date().getFullYear()} श्री खाखी बाबा सेवा संघ | सर्वाधिकार सुरक्षित`,
@@ -62,15 +60,10 @@ function Footer() {
     <footer className="footer">
       <div className="footer-container">
 
-        {/* Column 1: About the Trust & Legal Registrations */}
+        {/* Column 1: About the Trust */}
         <div className="footer-column">
           <h3>{txt.about}</h3>
           <p className="trust-desc">{txt.aboutDesc}</p>
-          <div className="footer-legal-tags">
-            <p className="reg-no"><strong>{txt.regNo}</strong> 136/97 &nbsp;|&nbsp; <strong>{txt.panNo}</strong> AAKTS3250N</p>
-            <p className="reg-no"><strong>{txt.eightyG}</strong> AAKTS3250NF2025101</p>
-            <p className="reg-no"><strong>{txt.ngoDarpan}</strong> TS/2024/0464716</p>
-          </div>
           <p className="footer-tax-badge">
             <FaShieldAlt className="footer-icon" /> <span>{txt.taxBadge}</span>
           </p>
@@ -111,15 +104,13 @@ function Footer() {
           </p>
         </div>
 
-        {/* Column 4: Support/Bank Details */}
+        {/* Column 4: Support & Trust Registration Details */}
         <div className="footer-column">
           <h3>{txt.supportTitle}</h3>
           <div className="bank-details-card">
-            <p><FaUniversity className="footer-icon" /> <strong>Tamilnad Mercantile Bank</strong></p>
-            <p><strong>A/C No:</strong> 065100050174003</p>
-            <p><strong>IFSC Code:</strong> TMBL0000065</p>
-            <p><strong>{txt.branch}</strong> Dada Fatehpura, Rajasthan</p>
-            <p><strong>PAN:</strong> AAKTS3250N</p>
+            <p><strong>{txt.regNo}</strong> 136/97 &nbsp;|&nbsp; <strong>{txt.panNo}</strong> AAKTS3250N</p>
+            <p><strong>{txt.eightyG}</strong> AAKTS3250NF2025101</p>
+            <p><strong>{txt.ngoDarpan}</strong> TS/2024/0464716</p>
             <div className="footer-bank-tax">
               <FaShieldAlt /> {txt.taxBenefit}
             </div>
