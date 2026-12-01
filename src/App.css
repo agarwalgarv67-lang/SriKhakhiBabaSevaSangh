@@ -2313,13 +2313,58 @@ body{
   margin-bottom: 30px;
 }
 
-.bank-transfer-card {
+.bank-transfer-card,
+.contact-trust-card {
   background: white;
   border-radius: 16px;
   box-shadow: 0 6px 20px rgba(0,0,0,0.04);
   padding: 30px;
   margin-bottom: 40px;
   border-top: 5px solid #ff9800;
+}
+
+.contact-trust-card .card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #efebe9;
+  padding-bottom: 15px;
+}
+
+.contact-trust-card h3 {
+  font-size: 20px;
+  color: #8b4513;
+  margin: 0;
+}
+
+.contact-trust-desc {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #5d4037;
+  margin-bottom: 24px;
+}
+
+.contact-trust-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #ff9800, #e65100);
+  color: white;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(230, 81, 0, 0.25);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-trust-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(230, 81, 0, 0.35);
 }
 
 .bank-transfer-card .card-header {
@@ -4278,7 +4323,7 @@ body{
 
 .gallery-controls-bar {
   max-width: 1200px;
-  margin: 40px auto 30px;
+  margin: 35px auto 0;
   padding: 0 20px;
   display: flex;
   justify-content: center;
@@ -4299,7 +4344,7 @@ body{
 
 .gallery-main-wrapper {
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 45px auto 0;
   padding: 0 20px;
 }
 
@@ -4403,7 +4448,7 @@ body{
   border-radius: 16px;
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.04);
   padding: 30px;
-  margin-top: 35px;
+  margin-bottom: 35px;
   border-top: 5px solid #10b981;
 }
 

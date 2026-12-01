@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { 
   FaCopy, 
   FaCheck, 
-  FaUniversity, 
-  FaQrcode, 
+  FaPhoneAlt,
+  FaArrowRight,
   FaRegHeart, 
   FaHospital, 
   FaGraduationCap, 
@@ -12,16 +13,13 @@ import {
   FaShieldAlt,
   FaWhatsapp,
   FaEnvelope,
-  FaReceipt,
-  FaCheckCircle
+  FaReceipt
 } from "react-icons/fa";
 import { useLang } from "../context/LanguageContext";
 
 function Donation() {
+  const navigate = useNavigate();
   const { lang } = useLang();
-  const [copiedAccount, setCopiedAccount] = useState(false);
-  const [copiedIfsc, setCopiedIfsc] = useState(false);
-  const [copiedUpi, setCopiedUpi] = useState(false);
   const [copiedPan, setCopiedPan] = useState(false);
   const [copied80G, setCopied80G] = useState(false);
   const [copiedNgo, setCopiedNgo] = useState(false);
@@ -56,16 +54,7 @@ function Donation() {
       }
       textArea.remove();
     }
-    if (type === "acc") {
-      setCopiedAccount(true);
-      setTimeout(() => setCopiedAccount(false), 2000);
-    } else if (type === "ifsc") {
-      setCopiedIfsc(true);
-      setTimeout(() => setCopiedIfsc(false), 2000);
-    } else if (type === "upi") {
-      setCopiedUpi(true);
-      setTimeout(() => setCopiedUpi(false), 2000);
-    } else if (type === "pan") {
+    if (type === "pan") {
       setCopiedPan(true);
       setTimeout(() => setCopiedPan(false), 2000);
     } else if (type === "80g") {
@@ -85,33 +74,17 @@ function Donation() {
       taxBadgeTitle: "TAX EXEMPTION AVAILABLE UNDER SECTION 80G",
       taxBadgeDesc: "Donations made to Sri Khakhi Baba Seva Sangh (Regd. 136/97) are eligible for tax deduction under Section 80G of the Income Tax Act, 1961. Donors receive an official 80G donation receipt / Form 10BE certificate for claiming tax benefits in their ITR.",
       
-      methodsHeading: "Direct Financial Contributions",
-      methodsDesc: "You can make a direct bank transfer or use any UPI app to support our charitable activities. All donations are handled with complete transparency and go directly toward community development, temple preservation, education, and humanitarian services.",
+      methodsHeading: "Donations & Contributions",
+      methodsDesc: "All donations are handled with complete transparency and go directly toward community development, temple preservation, education, and humanitarian services.",
       
-      bankCardTitle: "Bank Transfer & Trust Details",
-      accName: "Account Name:",
-      bankName: "Bank Name:",
-      accNumber: "Account Number:",
-      ifsc: "IFSC Code:",
-      branch: "Branch:",
-      trustReg: "Trust Regd. No:",
-      panLabel: "Trust PAN No:",
-      eightyGLabel: "80G Registration No:",
-      ngoLabel: "NGO Darpan ID:",
-      taxStatus: "Tax Exemption Status:",
-      taxStatusVal: "Eligible for Tax Deduction under Section 80G",
-      
-      copy: "Copy",
-      copied: "Copied",
-      
-      upiCardTitle: "Scan & Donate via UPI",
-      upiDesc: "Scan the QR code using any UPI application (Google Pay, PhonePe, Paytm, BHIM) to make a fast and secure contribution.",
-      upiIdLabel: "UPI ID:",
+      contactTrustTitle: "Contact the Trust for All Donations",
+      contactTrustDesc: "Please contact the Trust directly for all donations and charitable contributions. Our trust representatives will guide you with the donation process and assist with your official Section 80G tax exemption receipt.",
+      contactTrustBtn: "Go to Contact Section",
       
       receiptCardTitle: "How to Receive Your 80G Tax Exemption Receipt (Form 10BE)",
       receiptCardSubtitle: "As per the guidelines of the Income Tax Department (CBDT), please follow these simple steps to obtain your 80G donation certificate:",
-      step1Title: "1. Make Contribution",
-      step1Desc: "Donate via Bank Transfer (NEFT/RTGS/IMPS) or UPI QR Code.",
+      step1Title: "1. Contact & Contribute",
+      step1Desc: "Contact the Trust directly to coordinate and complete your donation contribution.",
       step2Title: "2. Save Transaction ID",
       step2Desc: "Note down the UTR / Transaction Reference Number or take a payment screenshot.",
       step3Title: "3. Share Donor Details",
@@ -142,33 +115,17 @@ function Donation() {
       taxBadgeTitle: "आयकर अधिनियम की धारा 80G के अंतर्गत कर छूट उपलब्ध",
       taxBadgeDesc: "श्री खाखी बाबा सेवा संघ (पंजीकृत सं. 136/97) को दिए जाने वाले दान पर आयकर अधिनियम, 1961 की धारा 80G के अंतर्गत कर कटौती का लाभ प्राप्त होता है। आयकर रिटर्न में कर छूट का दावा करने हेतु दानदाताओं को आधिकारिक 80G रसीद / फॉर्म 10BE जारी किया जाता है।",
       
-      methodsHeading: "सीधे आर्थिक योगदान के माध्यम",
-      methodsDesc: "आप सीधे बैंक ट्रांसफर या किसी भी यूपीआई ऐप के माध्यम से हमारे सेवा कार्यों में सहयोग कर सकते हैं। सभी दान पूर्ण पारदर्शिता के साथ स्थानीय विकास, मंदिर संरक्षण, शिक्षा एवं जनसेवा कार्यों में उपयोग किए जाते हैं।",
+      methodsHeading: "दान एवं सहयोग",
+      methodsDesc: "सभी दान पूर्ण पारदर्शिता के साथ स्थानीय विकास, मंदिर संरक्षण, शिक्षा एवं जनसेवा कार्यों में उपयोग किए जाते हैं।",
       
-      bankCardTitle: "बैंक ट्रांसफर एवं न्यास विवरण",
-      accName: "खाता नाम:",
-      bankName: "बैंक का नाम:",
-      accNumber: "खाता संख्या:",
-      ifsc: "आईएफएससी (IFSC) कोड:",
-      branch: "शाखा:",
-      trustReg: "न्यास पंजीकरण सं.:",
-      panLabel: "न्यास पैन (PAN) सं.:",
-      eightyGLabel: "80G पंजीकरण सं.:",
-      ngoLabel: "एनजीओ दर्पण (NGO Darpan) सं.:",
-      taxStatus: "कर छूट स्थिति:",
-      taxStatusVal: "धारा 80G के तहत कर छूट हेतु पात्र",
-      
-      copy: "कॉपी करें",
-      copied: "कॉपी हुआ",
-      
-      upiCardTitle: "यूपीआई (UPI) द्वारा स्कैन कर दान करें",
-      upiDesc: "किसी भी यूपीआई ऐप (गूगल पे, फोनपे, पेटीएम, भीम) से क्यूआर कोड स्कैन करके त्वरित एवं सुरक्षित दान करें।",
-      upiIdLabel: "यूपीआई आईडी:",
+      contactTrustTitle: "सभी दान सहयोग हेतु न्यास से संपर्क करें",
+      contactTrustDesc: "किसी भी प्रकार के दान एवं सेवा सहयोग के लिए कृपया सीधे न्यास (ट्रस्ट) से संपर्क करें। हमारे प्रतिनिधि आपको योगदान प्रक्रिया की जानकारी देंगे और आधिकारिक धारा 80G कर छूट रसीद प्राप्त करने में सहायता करेंगे।",
+      contactTrustBtn: "संपर्क अनुभाग पर जाएं",
       
       receiptCardTitle: "80G कर छूट रसीद (फॉर्म 10BE) प्राप्त करने की प्रक्रिया",
       receiptCardSubtitle: "आयकर विभाग (CBDT) के नियमों के अनुसार 80G दान प्रमाण पत्र प्राप्त करने हेतु कृपया ये सरल चरण अपनाएं:",
-      step1Title: "1. सहयोग राशि भेजें",
-      step1Desc: "बैंक ट्रांसफर (NEFT/RTGS/IMPS) या यूपीआई क्यूआर कोड द्वारा दान करें।",
+      step1Title: "1. संपर्क करें एवं सहयोग दें",
+      step1Desc: "अपना दान सहयोग पूर्ण करने हेतु सीधे न्यास (ट्रस्ट) से संपर्क करें।",
       step2Title: "2. ट्रांजेक्शन आईडी सुरक्षित रखें",
       step2Desc: "भुगतान का यूटीआर (UTR) / संदर्भ संख्या नोट करें अथवा स्क्रीनशॉट लें।",
       step3Title: "3. विवरण साझा करें",
@@ -303,114 +260,6 @@ function Donation() {
             {txt.methodsDesc}
           </p>
 
-          {/* Bank Transfer Card */}
-          <div className="bank-transfer-card" data-aos="fade-up">
-            <div className="card-header">
-              <FaUniversity className="bank-header-icon" />
-              <h3>{txt.bankCardTitle}</h3>
-            </div>
-            
-            <div className="bank-info-grid">
-              <div className="info-row">
-                <span className="info-label">{txt.accName}</span>
-                <span className="info-val">Sri Khakhi Baba Seva Sangh</span>
-              </div>
-              
-              <div className="info-row">
-                <span className="info-label">{txt.bankName}</span>
-                <span className="info-val">Tamilnad Mercantile Bank Ltd (TMB)</span>
-              </div>
-
-              <div className="info-row">
-                <span className="info-label">{txt.accNumber}</span>
-                <span className="info-val highlight-val">
-                  065100050174003
-                  <button className="copy-btn" onClick={() => handleCopy("065100050174003", "acc")} aria-label="Copy Account Number">
-                    {copiedAccount ? <FaCheck className="copied-icon" /> : <FaCopy />} {copiedAccount ? txt.copied : txt.copy}
-                  </button>
-                </span>
-              </div>
-
-              <div className="info-row">
-                <span className="info-label">{txt.ifsc}</span>
-                <span className="info-val highlight-val">
-                  TMBL0000065
-                  <button className="copy-btn" onClick={() => handleCopy("TMBL0000065", "ifsc")} aria-label="Copy IFSC Code">
-                    {copiedIfsc ? <FaCheck className="copied-icon" /> : <FaCopy />} {copiedIfsc ? txt.copied : txt.copy}
-                  </button>
-                </span>
-              </div>
-
-              <div className="info-row">
-                <span className="info-label">{txt.branch}</span>
-                <span className="info-val">Dada Fatehpura, Khetri, Rajasthan</span>
-              </div>
-
-              <div className="info-row">
-                <span className="info-label">{txt.trustReg}</span>
-                <span className="info-val">136/97</span>
-              </div>
-
-              <div className="info-row">
-                <span className="info-label">{txt.panLabel}</span>
-                <span className="info-val highlight-val">
-                  AAKTS3250N
-                  <button className="copy-btn" onClick={() => handleCopy("AAKTS3250N", "pan")} aria-label="Copy PAN Number">
-                    {copiedPan ? <FaCheck className="copied-icon" /> : <FaCopy />} {copiedPan ? txt.copied : txt.copy}
-                  </button>
-                </span>
-              </div>
-
-              <div className="info-row">
-                <span className="info-label">{txt.eightyGLabel}</span>
-                <span className="info-val highlight-val">
-                  AAKTS3250NF2025101
-                  <button className="copy-btn" onClick={() => handleCopy("AAKTS3250NF2025101", "80g")} aria-label="Copy 80G Number">
-                    {copied80G ? <FaCheck className="copied-icon" /> : <FaCopy />} {copied80G ? txt.copied : txt.copy}
-                  </button>
-                </span>
-              </div>
-
-              <div className="info-row">
-                <span className="info-label">{txt.ngoLabel}</span>
-                <span className="info-val highlight-val">
-                  TS/2024/0464716
-                  <button className="copy-btn" onClick={() => handleCopy("TS/2024/0464716", "ngo")} aria-label="Copy NGO Darpan Number">
-                    {copiedNgo ? <FaCheck className="copied-icon" /> : <FaCopy />} {copiedNgo ? txt.copied : txt.copy}
-                  </button>
-                </span>
-              </div>
-
-              <div className="info-row tax-status-row">
-                <span className="info-label">{txt.taxStatus}</span>
-                <span className="info-val tax-highlight">
-                  <FaCheckCircle className="tax-check-icon" /> {txt.taxStatusVal}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* QR Code Card */}
-          <div className="upi-qr-card" data-aos="fade-up">
-            <div className="qr-text">
-              <h3><FaQrcode className="qr-header-icon" /> {txt.upiCardTitle}</h3>
-              <p>{txt.upiDesc}</p>
-              <span className="upi-id">
-                <strong>{txt.upiIdLabel}</strong> <span>srikakhi174003@tmb</span>
-                <button className="copy-btn" style={{ marginLeft: "10px" }} onClick={() => handleCopy("srikakhi174003@tmb", "upi")}>
-                  {copiedUpi ? <FaCheck className="copied-icon" /> : <FaCopy />} {copiedUpi ? txt.copied : txt.copy}
-                </button>
-              </span>
-            </div>
-            <div className="qr-box">
-              <img 
-                src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi%3A%2F%2Fpay%3Fpa%3Dsrikakhi174003%40tmb%26pn%3DSRI%2520KHAKHI%2520BABA%2520SEVA%2520SANGH" 
-                alt="UPI QR Code" 
-                className="qr-image"
-              />
-            </div>
-          </div>
-
           {/* How to Get 80G Receipt Guide */}
           <div className="receipt-guide-card" data-aos="fade-up">
             <div className="receipt-guide-header">
@@ -460,6 +309,22 @@ function Donation() {
                 <FaEnvelope /> {txt.btnMail}
               </a>
             </div>
+          </div>
+
+          {/* Contact Trust Card */}
+          <div className="contact-trust-card" data-aos="fade-up">
+            <div className="card-header">
+              <FaPhoneAlt className="bank-header-icon" />
+              <h3>{txt.contactTrustTitle}</h3>
+            </div>
+            <p className="contact-trust-desc">{txt.contactTrustDesc}</p>
+            <button
+              type="button"
+              className="contact-trust-btn"
+              onClick={() => navigate("/contact")}
+            >
+              {txt.contactTrustBtn} <FaArrowRight />
+            </button>
           </div>
 
         </div>
