@@ -12,10 +12,10 @@ function Home() {
     <>
       <Hero />
       <About />
+      <YouTubeLive />
       <Gallery />
       <Events />
       <Calendar />
-      <YouTubeLive />
       <Donation />
       <Contact />
     </>
