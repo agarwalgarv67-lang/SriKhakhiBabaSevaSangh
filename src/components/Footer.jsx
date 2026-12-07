@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FaPhoneAlt, FaEnvelope, FaInstagram, FaMapMarkerAlt, FaShieldAlt } from "react-icons/fa";
+import { FaPhoneAlt, FaEnvelope, FaInstagram, FaYoutube, FaMapMarkerAlt, FaShieldAlt } from "react-icons/fa";
 import { useLang } from "../context/LanguageContext";
 
 function Footer() {
@@ -100,6 +100,15 @@ function Footer() {
               title="Instagram"
             >
               <FaInstagram /> @khakhi_baba_seva_sangh
+            </a>
+            <a
+              href="https://www.youtube.com/@SriKhakhiBabaSevaSangh"
+              target="_blank"
+              rel="noreferrer"
+              className="social-icon"
+              title="YouTube"
+            >
+              <FaYoutube /> @SriKhakhiBabaSevaSangh
             </a>
           </p>
         </div>

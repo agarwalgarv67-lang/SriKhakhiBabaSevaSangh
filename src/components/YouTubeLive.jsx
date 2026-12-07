@@ -21,6 +21,7 @@ function YouTubeLive({ streams = defaultStreams }) {
       channelName: "Sri Khakhi Baba Seva Sangh",
       liveBadge: "LIVE",
       watchOnYt: "Watch on YouTube",
+      visitChannel: "Visit YouTube Channel",
       viewMore: `View All Broadcasts (${streams.length})`,
       showLess: "Show Less",
     },
@@ -32,6 +33,7 @@ function YouTubeLive({ streams = defaultStreams }) {
       channelName: "श्री खाखी बाबा सेवा संघ",
       liveBadge: "सीधा प्रसारण",
       watchOnYt: "यूट्यूब पर देखें",
+      visitChannel: "यूट्यूब चैनल पर जाएं",
       viewMore: `सभी वीडियो प्रसारण देखें (${streams.length})`,
       showLess: "कम देखें",
     },
@@ -131,9 +133,9 @@ function YouTubeLive({ streams = defaultStreams }) {
           })}
         </div>
 
-        {/* View More / Show Less Toggle Button for 8 to 10+ Videos */}
-        {hasMore && (
-          <div className="yt-expand-row">
+        {/* View More / Show Less & Channel CTA */}
+        <div className="yt-expand-row">
+          {hasMore && (
             <button
               className="yt-expand-btn"
               onClick={() => setExpanded(!expanded)}
@@ -141,8 +143,16 @@ function YouTubeLive({ streams = defaultStreams }) {
               <span>{expanded ? txt.showLess : txt.viewMore}</span>
               {expanded ? <FaChevronUp /> : <FaChevronDown />}
             </button>
-          </div>
-        )}
+          )}
+          <a
+            href={youtubeChannelUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="yt-channel-cta-btn"
+          >
+            <FaYoutube /> {txt.visitChannel}
+          </a>
+        </div>
       </div>
     </section>
   );

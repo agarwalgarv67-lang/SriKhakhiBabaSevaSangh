@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLang } from "../context/LanguageContext";
-import { FaPhoneAlt, FaEnvelope, FaInstagram, FaUserTie, FaPaperPlane, FaCheck } from "react-icons/fa";
+import { FaPhoneAlt, FaEnvelope, FaInstagram, FaYoutube, FaUserTie, FaPaperPlane, FaCheck } from "react-icons/fa";
 
 function Contact() {
   const { lang } = useLang();
@@ -274,6 +274,20 @@ function Contact() {
                   rel="noreferrer"
                 >
                   @khakhi_baba_seva_sangh
+                </a>
+              </div>
+            </div>
+
+            <div className="connect-row">
+              <FaYoutube className="connect-icon youtube" />
+              <div>
+                <span>YouTube Channel</span>
+                <a 
+                  href="https://www.youtube.com/@SriKhakhiBabaSevaSangh" 
+                  target="_blank" 
+                  rel="noreferrer"
+                >
+                  @SriKhakhiBabaSevaSangh
                 </a>
               </div>
             </div>

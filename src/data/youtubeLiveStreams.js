@@ -7,7 +7,7 @@
  * or just the YouTube Video ID.
  */
 
-export const youtubeChannelUrl = "https://www.youtube.com/@khakhibabasevasangh";
+export const youtubeChannelUrl = "https://www.youtube.com/@SriKhakhiBabaSevaSangh";
 
 // Helper function to extract YouTube Embed ID from any URL format
 export function parseYouTubeEmbedId(urlOrId) {

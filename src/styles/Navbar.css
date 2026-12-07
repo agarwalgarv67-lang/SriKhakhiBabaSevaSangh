@@ -203,16 +203,32 @@
 }
 
 @media (max-width: 580px) {
+  .logo {
+    min-width: 0;
+    gap: 8px;
+  }
+
   .logo h2 {
-    font-size: 18px;
+    font-size: 16px;
   }
   
   .logo span {
     font-size: 8px;
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
   }
   
   .logo img {
-    height: 65px; /* Increased from 52px */
+    height: 54px;
+  }
+
+  .nav-right-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .nav-lang-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+    white-space: nowrap;
   }
 }
