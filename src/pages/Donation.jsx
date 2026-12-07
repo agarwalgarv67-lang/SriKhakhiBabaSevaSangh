@@ -185,6 +185,11 @@ function Donation() {
     `With devotional regards,\n`
   );
   const mailtoUrl = `mailto:srikhakhibabasevasang.hyd@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=srikhakhibabasevasang.hyd@gmail.com&su=${mailSubject}&body=${mailBody}`;
+  const isMobile =
+    typeof navigator !== "undefined" &&
+    /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  const emailUrl = isMobile ? mailtoUrl : gmailUrl;
 
   return (
     <section className="donation-page-container">
@@ -303,7 +308,9 @@ function Donation() {
                 <FaWhatsapp /> {txt.btnWa}
               </a>
               <a 
-                href={mailtoUrl} 
+                href={emailUrl} 
+                target={isMobile ? undefined : "_blank"}
+                rel={isMobile ? undefined : "noreferrer"}
                 className="receipt-btn receipt-btn-mail"
               >
                 <FaEnvelope /> {txt.btnMail}
